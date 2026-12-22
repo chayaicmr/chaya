@@ -164,19 +164,19 @@ body.inaug-revealing > footer {
     -webkit-mask-image: linear-gradient(
         180deg,
         #000 0%,
-        rgba(0, 0, 0, 0.65) 9%,
-        transparent 20%,
-        transparent 80%,
-        rgba(0, 0, 0, 0.65) 91%,
+        rgba(0, 0, 0, 0.78) 10%,
+        rgba(0, 0, 0, 0.34) 24%,
+        rgba(0, 0, 0, 0.34) 76%,
+        rgba(0, 0, 0, 0.78) 90%,
         #000 100%
     );
     mask-image: linear-gradient(
         180deg,
         #000 0%,
-        rgba(0, 0, 0, 0.65) 9%,
-        transparent 20%,
-        transparent 80%,
-        rgba(0, 0, 0, 0.65) 91%,
+        rgba(0, 0, 0, 0.78) 10%,
+        rgba(0, 0, 0, 0.34) 24%,
+        rgba(0, 0, 0, 0.34) 76%,
+        rgba(0, 0, 0, 0.78) 90%,
         #000 100%
     );
     transition: opacity 0.6s ease;
@@ -505,8 +505,8 @@ body.inaug-revealing > footer {
     padding: clamp(0.9rem, 2.2vh, 1.8rem) clamp(1rem, 3vw, 2.4rem);
     background: radial-gradient(
         ellipse 64% 58% at 50% 48%,
-        rgba(4, 16, 29, 0.52) 0%,
-        rgba(4, 16, 29, 0.22) 58%,
+        rgba(4, 16, 29, 0.34) 0%,
+        rgba(4, 16, 29, 0.14) 58%,
         transparent 100%
     );
     transition: transform 0.95s cubic-bezier(0.32, 0.08, 0.22, 1), opacity 0.75s ease;
@@ -854,50 +854,95 @@ body.inaug-revealing > footer {
     position: fixed;
     left: 50%;
     top: 50%;
-    transform: translate(-50%, -44%) scale(0.9);
+    transform: translate(-50%, -44%) scale(0.92);
     z-index: 100001;
     pointer-events: none;
     text-align: center;
-    padding: 1.5rem 2.6rem;
-    border-radius: 20px;
-    background: linear-gradient(160deg, rgba(6, 24, 44, 0.92), rgba(9, 40, 48, 0.92));
-    border: 1.5px solid rgba(250, 226, 156, 0.75);
+    padding: 1.85rem 2.6rem 1.6rem;
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(6, 24, 44, 0.95), rgba(9, 40, 48, 0.95));
+    border: 1.5px solid rgba(250, 226, 156, 0.78);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     box-shadow:
-        0 24px 70px rgba(0, 0, 0, 0.5),
-        0 0 48px rgba(250, 226, 156, 0.25);
+        0 28px 80px rgba(0, 0, 0, 0.55),
+        0 0 54px rgba(250, 226, 156, 0.25);
     opacity: 0;
-    transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    max-width: min(92vw, 620px);
+    transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    max-width: min(92vw, 680px);
+    width: max-content;
 }
 
 .inaug-banner-toast.is-visible {
     opacity: 1;
+    pointer-events: auto;
     transform: translate(-50%, -50%) scale(1);
 }
 
 .inaug-banner-toast .toast-kicker {
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--inaug-gold-bright);
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.55rem;
 }
 
 .inaug-banner-toast .toast-heading {
     font-family: var(--inaug-serif);
-    font-size: clamp(1.35rem, 3vw, 2.05rem);
+    font-size: clamp(1.5rem, 3.2vw, 2.25rem);
     font-weight: 700;
     color: var(--inaug-ivory);
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.65rem;
+    letter-spacing: 0.03em;
 }
 
 .inaug-banner-toast .toast-sub {
-    font-size: 0.92rem;
+    font-family: var(--inaug-display);
+    font-style: italic;
+    font-size: clamp(1.02rem, 1.7vw, 1.24rem);
+    line-height: 1.45;
+    color: rgba(253, 248, 237, 0.92);
+    max-width: 580px;
+    margin: 0 auto 0.7rem;
+    text-wrap: balance;
+}
+
+.inaug-banner-toast .toast-accent {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--inaug-gold-bright);
+}
+
+.inaug-banner-toast .toast-meta {
+    font-size: 0.84rem;
     color: var(--inaug-ivory-muted);
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.15rem;
+}
+
+.inaug-banner-toast .toast-enter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.55rem 1.45rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--inaug-gold-bright);
+    background: linear-gradient(135deg, #fae29c, #d8a23c);
+    color: #241304;
+    font-family: var(--inaug-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.inaug-banner-toast .toast-enter-btn:hover {
+    transform: translateY(-1px) scale(1.03);
+    filter: brightness(1.06);
 }
 
 /* --------------------------------------------------------------------------

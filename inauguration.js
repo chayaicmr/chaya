@@ -19,6 +19,8 @@
     const cutFlash = document.getElementById('inaug-cut-flash');
     const scissorsEl = document.getElementById('inaug-scissors');
     const toastEl = document.getElementById('inaug-banner-toast');
+    const toastKicker = document.getElementById('inaug-toast-kicker');
+    const toastCloseBtn = document.getElementById('inaug-toast-close');
     const eyebrowText = document.getElementById('inaug-eyebrow-text');
     const dateFooter = document.getElementById('inaug-date-footer');
     const canvas = document.getElementById('inauguration-canvas');
@@ -57,12 +59,15 @@
         if (todayKey === eventKey) {
             if (eyebrowText) eyebrowText.textContent = 'Live Virtual Inauguration  •  30 December 2026';
             if (dateFooter) dateFooter.textContent = 'Today  •  30.12.2026  •  Grand Launch';
+            if (toastKicker) toastKicker.textContent = '✦ Officially Inaugurated  •  30 December 2026 ✦';
         } else if (todayKey > eventKey) {
             if (eyebrowText) eyebrowText.textContent = 'Inaugurated Virtually  •  30 December 2026';
             if (dateFooter) dateFooter.textContent = 'Inaugurated on 30.12.2026';
+            if (toastKicker) toastKicker.textContent = '✦ Inaugurated on 30 December 2026 ✦';
         } else {
             if (eyebrowText) eyebrowText.textContent = 'Virtual Inauguration Ceremony  •  30 December 2026';
             if (dateFooter) dateFooter.textContent = 'Scheduled  •  30.12.2026';
+            if (toastKicker) toastKicker.textContent = '✦ Virtual Inauguration  •  30 December 2026 ✦';
         }
     }
 
@@ -395,13 +400,14 @@
             overlay.classList.add('stage-opening');
             if (toastEl) toastEl.classList.add('is-visible');
             schedule(() => {
-                if (toastEl) toastEl.classList.remove('is-visible');
                 overlay.classList.add('stage-done');
                 document.body.classList.remove('inaug-locked');
+                if (replayBtn) replayBtn.classList.add('is-visible');
             }, 900);
             schedule(() => {
+                if (toastEl) toastEl.classList.remove('is-visible');
                 finishImmediately();
-            }, 1500);
+            }, 4600);
             return;
         }
 
@@ -418,29 +424,33 @@
         schedule(() => {
             document.body.classList.add('inaug-revealing');
             overlay.classList.add('stage-opening');
-            if (toastEl) toastEl.classList.add('is-visible');
         }, 980);
 
-        // Stage 4: Hide celebratory plaque toast, unlock scroll
+        // Stage 3b: Show welcoming celebratory plaque once curtains have begun opening wide
         schedule(() => {
-            if (toastEl) toastEl.classList.remove('is-visible');
-            document.body.classList.remove('inaug-locked');
-        }, 2950);
+            if (toastEl) toastEl.classList.add('is-visible');
+        }, 1250);
 
-        // Stage 5: Fade out overlay smoothly & surface Replay pill
+        // Stage 4: Fade out curtains & unlock scroll (plaque stays visible to read comfortably)
         schedule(() => {
             overlay.classList.add('stage-done');
+            document.body.classList.remove('inaug-locked');
             if (replayBtn) replayBtn.classList.add('is-visible');
-        }, 3250);
+        }, 3100);
 
-        // Stage 6: Fully hide overlay & stop canvas loop once confetti settles
+        // Stage 5: Hide curtain overlay & stop canvas loop once confetti settles
         schedule(() => {
             overlay.classList.add('is-hidden');
             document.body.classList.remove('inaug-revealing');
             isLaunching = false;
             isClosed = true;
             stopLoop();
-        }, 4900);
+        }, 4700);
+
+        // Stage 6: Auto-dismiss celebratory plaque after ~5.5 seconds of comfortable reading time
+        schedule(() => {
+            if (toastEl) toastEl.classList.remove('is-visible');
+        }, 6750);
     }
 
     function replayCeremony() {
@@ -498,6 +508,16 @@
     if (replayBtn) {
         replayBtn.addEventListener('click', replayCeremony);
     }
+    if (toastCloseBtn) {
+        toastCloseBtn.addEventListener('click', function () {
+            if (toastEl) toastEl.classList.remove('is-visible');
+        });
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toastEl && toastEl.classList.contains('is-visible')) {
+            toastEl.classList.remove('is-visible');
+        }
+    });
 
     window.addEventListener('resize', function () {
         if (!isClosed) {
