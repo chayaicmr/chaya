@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AI OSH Innovation Lab — Virtual Inauguration Ceremony Controller
+   Project CHAYA — Virtual Inauguration Ceremony Controller
    Pure Vanilla JS + Canvas 2D + Web Audio API (zero external dependencies).
    ========================================================================== */
 (function () {
