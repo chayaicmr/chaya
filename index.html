@@ -6,7 +6,8 @@
     <title>Project Chaya | Climate Health Adaptation for Workers</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./inauguration.css">
     <style>
         :root {
             --bg-color: #f8fafc;
@@ -690,7 +691,126 @@
     </style>
 </head>
 <body>
-    
+    <!-- Virtual Inauguration Ceremony Overlay (30 December 2026) -->
+    <div id="inauguration-overlay" role="dialog" aria-modal="true" aria-label="Virtual Inauguration Ceremony — AI OSH Innovation Lab">
+        <div class="inaug-curtain inaug-curtain-left" aria-hidden="true"></div>
+        <div class="inaug-curtain inaug-curtain-right" aria-hidden="true"></div>
+        <div class="inaug-valance" aria-hidden="true"></div>
+        <div class="inaug-spotlight" aria-hidden="true"></div>
+
+        <div class="inaug-corner inaug-corner-tl" aria-hidden="true"></div>
+        <div class="inaug-corner inaug-corner-tr" aria-hidden="true"></div>
+        <div class="inaug-corner inaug-corner-bl" aria-hidden="true"></div>
+        <div class="inaug-corner inaug-corner-br" aria-hidden="true"></div>
+
+        <canvas id="inauguration-canvas" aria-hidden="true"></canvas>
+
+        <!-- Ceremonial Silk Ribbon -->
+        <div id="inaug-ribbon-layer" class="inaug-ribbon-layer" aria-hidden="true">
+            <div class="inaug-ribbon-half inaug-ribbon-left"></div>
+            <div class="inaug-ribbon-half inaug-ribbon-right"></div>
+        </div>
+
+        <!-- Shockwave Flash & Golden Scissors on Click -->
+        <div id="inaug-cut-flash" class="inaug-cut-flash" aria-hidden="true"></div>
+        <svg id="inaug-scissors" class="inaug-scissors" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="goldBlade" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fff8de"/>
+                    <stop offset="45%" stop-color="#f0c05a"/>
+                    <stop offset="100%" stop-color="#b88022"/>
+                </linearGradient>
+            </defs>
+            <g class="blade-top">
+                <path d="M48 48 L84 22 C87 20 85 16 80 18 L44 43 Z" fill="url(#goldBlade)" stroke="#6d470b" stroke-width="1.4"/>
+                <circle cx="24" cy="64" r="11" stroke="url(#goldBlade)" stroke-width="4.8"/>
+                <path d="M33 58 L48 48" stroke="url(#goldBlade)" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+            <g class="blade-bottom">
+                <path d="M48 48 L84 74 C87 76 85 80 80 78 L44 53 Z" fill="url(#goldBlade)" stroke="#6d470b" stroke-width="1.4"/>
+                <circle cx="24" cy="32" r="11" stroke="url(#goldBlade)" stroke-width="4.8"/>
+                <path d="M33 38 L48 48" stroke="url(#goldBlade)" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+            <circle cx="48" cy="48" r="4.2" fill="#fff7df" stroke="#8a5a10" stroke-width="1.6"/>
+        </svg>
+
+        <!-- Minimal Top-Right Controls -->
+        <div class="inaug-controls-top">
+            <button type="button" id="inaug-sound-btn" class="inaug-icon-btn" aria-pressed="true" title="Toggle ceremonial chime">
+                <svg id="inaug-sound-icon-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <svg id="inaug-sound-icon-off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+                <span id="inaug-sound-label">Sound On</span>
+            </button>
+        </div>
+
+        <!-- Central Ceremonial Stage -->
+        <div class="inaug-stage">
+            <div class="inaug-eyebrow">
+                <span class="inaug-live-dot" aria-hidden="true"></span>
+                <span id="inaug-eyebrow-text">Virtual Inauguration Ceremony &nbsp;&bull;&nbsp; 30 December 2026</span>
+            </div>
+
+            <div class="inaug-medallion-wrap">
+                <div class="inaug-orbit" aria-hidden="true"></div>
+                <div class="inaug-orbit-inner" aria-hidden="true"></div>
+                <div class="inaug-medallion">
+                    <img src="./CHAYA_LOGO.png" alt="Project CHAYA Emblem">
+                </div>
+            </div>
+
+            <h1 class="inaug-title">AI OSH Innovation Lab</h1>
+            <p class="inaug-subtitle">Artificial Intelligence in Occupational Safety &amp; Health &bull; Project CHAYA</p>
+
+            <div class="inaug-divider" aria-hidden="true"><span>&#10022;</span></div>
+
+            <p class="inaug-institute">
+                <strong>All India Institute of Hygiene &amp; Public Health (AIIH&amp;PH), Kolkata</strong><br>
+                Supported by ICMR Extramural Grants &nbsp;&bull;&nbsp; A Multicentric National Research Initiative
+            </p>
+
+            <div class="inaug-action-area">
+                <button type="button" id="inaug-trigger-btn" class="inaug-trigger-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="6" cy="6" r="3"></circle>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                        <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                        <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                    </svg>
+                    <span>Click to Inaugurate Virtually</span>
+                </button>
+                <div class="inaug-hint">Unveil the Ribbon &amp; Enter the Landing Page</div>
+            </div>
+        </div>
+
+        <div id="inaug-date-footer" class="inaug-date-footer">Scheduled &nbsp;&bull;&nbsp; 30.12.2026</div>
+        <button type="button" id="inaug-skip-btn" class="inaug-skip-link">Skip intro &rarr;</button>
+    </div>
+
+    <!-- Brief Celebratory Toast Plaque Shown as Curtains Part -->
+    <div id="inaug-banner-toast" class="inaug-banner-toast" role="status" aria-live="polite">
+        <div class="toast-kicker">&#10022; Formally Inaugurated &bull; 30.12.2026 &#10022;</div>
+        <div class="toast-heading">AI OSH Innovation Lab</div>
+        <div class="toast-sub">Welcome to Project CHAYA &mdash; People &bull; Planet &bull; Resilience</div>
+    </div>
+
+    <!-- Unobtrusive Replay Control on Landing Page -->
+    <button type="button" id="inaug-replay-btn" class="inaug-replay-btn" title="Replay virtual inauguration ceremony">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Replay Inauguration</span>
+    </button>
+
     <div class="ambient-blob blob-1"></div>
     <div class="ambient-blob blob-2"></div>
     <div class="ambient-blob blob-3"></div>
@@ -1153,5 +1273,6 @@
         </div>
     </footer>
 
+    <script src="./inauguration.js"></script>
 </body>
 </html>
