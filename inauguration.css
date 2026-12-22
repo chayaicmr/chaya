@@ -143,32 +143,59 @@ body.inaug-revealing > footer {
     pointer-events: none;
 }
 
-/* Embroidered Champagne-Gold Vertical Border Trim along Center Seam */
+/* Embroidered Champagne-Gold Vertical Border Trim along Center Seam
+   Softly masked behind the central text stage so reading is crystal clear,
+   then gleams full-length as the curtains part open. */
 .inaug-curtain::after {
     content: '';
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 10px;
+    width: 5px;
     background: linear-gradient(
         180deg,
         rgba(250, 226, 156, 0.85) 0%,
-        rgba(184, 132, 40, 0.9) 25%,
-        rgba(250, 226, 156, 0.95) 50%,
-        rgba(184, 132, 40, 0.9) 75%,
-        rgba(250, 226, 156, 0.75) 100%
+        rgba(184, 132, 40, 0.88) 25%,
+        rgba(250, 226, 156, 0.92) 50%,
+        rgba(184, 132, 40, 0.88) 75%,
+        rgba(250, 226, 156, 0.78) 100%
     );
-    box-shadow: 0 0 18px rgba(230, 184, 92, 0.55);
+    box-shadow: 0 0 12px rgba(230, 184, 92, 0.35);
+    -webkit-mask-image: linear-gradient(
+        180deg,
+        #000 0%,
+        rgba(0, 0, 0, 0.65) 9%,
+        transparent 20%,
+        transparent 80%,
+        rgba(0, 0, 0, 0.65) 91%,
+        #000 100%
+    );
+    mask-image: linear-gradient(
+        180deg,
+        #000 0%,
+        rgba(0, 0, 0, 0.65) 9%,
+        transparent 20%,
+        transparent 80%,
+        rgba(0, 0, 0, 0.65) 91%,
+        #000 100%
+    );
+    transition: opacity 0.6s ease;
+}
+
+#inauguration-overlay.stage-opening .inaug-curtain::after,
+#inauguration-overlay.stage-done .inaug-curtain::after {
+    -webkit-mask-image: none;
+    mask-image: none;
 }
 
 .inaug-curtain-left::after {
     right: 0;
-    border-left: 1px solid rgba(255, 243, 204, 0.45);
+    border-left: 1px solid rgba(255, 243, 204, 0.35);
 }
 
 .inaug-curtain-right::after {
     left: 0;
-    border-right: 1px solid rgba(255, 243, 204, 0.45);
+    border-right: 1px solid rgba(255, 243, 204, 0.35);
 }
 
 /* Curtain opening motion */
@@ -473,9 +500,15 @@ body.inaug-revealing > footer {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    max-width: 900px;
+    max-width: 980px;
     width: 92%;
-    padding: clamp(1rem, 2.5vh, 2rem) clamp(1rem, 3vw, 2.2rem);
+    padding: clamp(0.9rem, 2.2vh, 1.8rem) clamp(1rem, 3vw, 2.4rem);
+    background: radial-gradient(
+        ellipse 64% 58% at 50% 48%,
+        rgba(4, 16, 29, 0.52) 0%,
+        rgba(4, 16, 29, 0.22) 58%,
+        transparent 100%
+    );
     transition: transform 0.95s cubic-bezier(0.32, 0.08, 0.22, 1), opacity 0.75s ease;
 }
 
@@ -525,9 +558,9 @@ body.inaug-revealing > footer {
 /* Circular CHAYA Seal + Orbital Digital-Twin Rings */
 .inaug-medallion-wrap {
     position: relative;
-    width: clamp(118px, 17vh, 158px);
-    height: clamp(118px, 17vh, 158px);
-    margin-bottom: clamp(0.9rem, 2.2vh, 1.5rem);
+    width: clamp(104px, 15vh, 142px);
+    height: clamp(104px, 15vh, 142px);
+    margin-bottom: clamp(0.8rem, 1.8vh, 1.25rem);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -599,11 +632,11 @@ body.inaug-revealing > footer {
 /* Majestic Gold Title */
 .inaug-title {
     font-family: var(--inaug-serif);
-    font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+    font-size: clamp(2.15rem, 4.9vw, 3.85rem);
     font-weight: 700;
-    line-height: 1.12;
+    line-height: 1.1;
     letter-spacing: 0.04em;
-    margin: 0 0 0.45rem;
+    margin: 0 0 0.5rem;
     background: linear-gradient(
         110deg,
         #fff7df 0%,
@@ -616,7 +649,7 @@ body.inaug-revealing > footer {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.6));
     animation: inaugShimmer 6.5s linear infinite;
 }
 
@@ -628,15 +661,15 @@ body.inaug-revealing > footer {
 .inaug-subtitle {
     font-family: var(--inaug-display);
     font-style: italic;
-    font-size: clamp(0.95rem, 1.55vw, 1.24rem);
+    font-size: clamp(1.06rem, 1.85vw, 1.44rem);
     font-weight: 500;
     line-height: 1.48;
-    max-width: 820px;
+    max-width: 900px;
     color: var(--inaug-ivory);
     letter-spacing: 0.015em;
-    margin: 0 auto 0.65rem;
+    margin: 0 auto 0.7rem;
     text-wrap: balance;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
 }
 
 .inaug-highlight {
@@ -655,14 +688,14 @@ body.inaug-revealing > footer {
 .inaug-highlight-grant {
     display: inline-block;
     margin-top: 0.35rem;
-    padding: 0.22rem 0.78rem;
+    padding: 0.25rem 0.92rem;
     border-radius: 999px;
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--inaug-gold-bright);
-    background: rgba(250, 226, 156, 0.12);
-    border: 1px solid rgba(250, 226, 156, 0.55);
-    box-shadow: 0 0 18px rgba(250, 226, 156, 0.18);
+    background: rgba(250, 226, 156, 0.14);
+    border: 1px solid rgba(250, 226, 156, 0.6);
+    box-shadow: 0 0 18px rgba(250, 226, 156, 0.2);
 }
 
 .inaug-divider {
@@ -689,14 +722,14 @@ body.inaug-revealing > footer {
 }
 
 .inaug-institute {
-    font-size: clamp(0.76rem, 1.35vw, 0.94rem);
+    font-size: clamp(0.84rem, 1.48vw, 1.04rem);
     font-weight: 500;
     color: var(--inaug-ivory-muted);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.055em;
     line-height: 1.5;
-    max-width: 680px;
+    max-width: 720px;
     margin: 0 auto;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
 .inaug-institute strong {
